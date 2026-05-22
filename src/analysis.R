@@ -1,19 +1,6 @@
-# Install and load required packages
-### install BiocManager
-if (!requireNamespace("BiocManager", quietly = TRUE))
-  install.packages("BiocManager")
-
-### list of required packages
-packages <- c("tximport", "readr", "tximportData", "DESeq2", "apeglm")
-
-### install missing packages from Bioconductor
-for (pkg in packages) {
-  if (!requireNamespace(pkg, quietly = TRUE))
-    BiocManager::install(pkg)}
-
-### load packages
-library(tximport)
+# Load packages
 library(readr)
+library(tximport)
 library(tximportData)
 library(DESeq2)
 library(apeglm)

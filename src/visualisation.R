@@ -1,19 +1,4 @@
-# Install and load required packages
-### list of required packages
-bioc_packages <- c("AnnotationDbi", "org.Hs.eg.db", "clusterProfiler", 
-                   "enrichplot", "TxDb.Hsapiens.UCSC.hg19.knownGene")
-cran_packages <- c("ggplot2", "pheatmap", "stringr", "dplyr", "patchwork")
-
-### install missing packages from Bioconductor
-for (pkg in bioc_packages) {
-  if (!requireNamespace(pkg, quietly = TRUE))
-    BiocManager::install(pkg)}
-
-for (pkg in cran_packages) {
-  if (!requireNamespace(pkg, quietly = TRUE))
-    install.packages(pkg)}
-
-### load packages
+# Load packages
 library(TxDb.Hsapiens.UCSC.hg19.knownGene)
 library(AnnotationDbi)
 library(org.Hs.eg.db)
@@ -21,7 +6,6 @@ library(AnnotationHub)
 library(clusterProfiler)
 library(enrichplot)
 library(DESeq2)
-
 library(ggplot2)
 library(pheatmap)
 library(stringr)
