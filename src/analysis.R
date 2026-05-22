@@ -18,7 +18,7 @@ rownames(samples) <- samples$run # rownames are now unique IDs for each sample
 
 ### specify paths to Salmon output folders in format:
 ### "data/sample1_trimmed.fq.gz_quant/quant.sf"
-files <- file.path("data", paste0(rownames(samples), "_trimmed.fq.gz_quant"), "quant.sf")
+files <- file.path("quants", paste0(rownames(samples), "_trimmed.fq.gz_quant"), "quant.sf")
 names(files) <- rownames(samples) # adds sample ID to each file path
 
 ### specify path to tx2gene file for transcript-to-gene mapping
@@ -58,7 +58,7 @@ summary(resLFC)
 sig_genes <- subset(resLFC, !is.na(log2FoldChange) & !is.na(padj) & padj > 0 & padj < 0.05)
 
 
-# Save all R objects for next steps: further analysis and visualisation
+# Save all R objects for visualisation
 save(dds, res, resLFC, sig_genes, file = "analysis_results.RData")
 
 
