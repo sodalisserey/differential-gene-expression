@@ -23,20 +23,20 @@ Quantifies raw reads at transcript-level using `Salmon`.
 
 _Output: Quantifications stored in a directory named `quants` in the format `SAMPLE_NAME_trimmed.fq.gz_quant`._
 
-#### ```install.R```
-Performs a bulk-installing of `Bioconductor` and `CRAN` packages required for analysis.
+#### ```src/install.R```
+Performs a bulk-installation of `Bioconductor` and `CRAN` packages required for analysis.
 
-#### ```analysis.R```
+#### ```src/analysis.R```
 Imports `Salmon` quantification output and maps transcripts to genes using `tximport`. It then constructs a DESeq2 dataset and performs normalisation, low-count gene filtering and differential expression modelling.
 
 _Output: `analysis_results.RData` containing DESeq2 results._
 
-#### ```visualisation.R```
+#### ```src/visualisation.R```
 Loads `analysis_results.RData` and generates MA, volcano plots and heatmaps and chromosomal distribution barplots for top differentially expressed genes using packages including `ggplot2`, `enrichplot`, `pheatmap` and `patchwork` 
 
 _Output: `visualisation_results.RData` containing processed DESeq2 results._
 
-#### ```enrichment.R```
+#### ```src/enrichment.R```
 Loads `visualisation_results.RData` and performs gene over representation analysis (ORA) using `clusterProfiler`
 
 ### _Results_
@@ -48,7 +48,10 @@ Gene Over Representation Analysis <br>
 <br>
 <img width="1445" height="708" alt="result2" src="https://github.com/user-attachments/assets/6cd5c66a-8fbc-4d78-9b70-bbce500cc727" />
 
-
+### _Further Work_
+This workflow can be further extended to include:
+- Hub gene and network analysis
+- ML model construction to predict venetoclax resistance
 
 
 
